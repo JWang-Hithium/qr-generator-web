@@ -1,0 +1,35 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { CsvUpload } from './CsvUpload'
+
+describe('CsvUpload', () => {
+  it('shows the selected CSV file name', () => {
+    const onFileSelected = vi.fn()
+    render(<CsvUpload onFileSelected={onFileSelected} />)
+
+    const input = screen.getByLabelText('Upload CSV')
+    const file = new File(['GroundCodeID\n8588'], 'ID.csv', {
+      type: 'text/csv',
+    })
+
+    fireEvent.change(input, { target: { files: [file] } })
+
+    expect(onFileSelected).toHaveBeenCalledWith(file)
+    expect(screen.getByText('Selected: ID.csv')).toBeInTheDocument()
+  })
+
+  it('rejects non-CSV files', () => {
+    render(<CsvUpload onFileSelected={vi.fn()} />)
+
+    const input = screen.getByLabelText('Upload CSV')
+    const file = new File(['plain text'], 'notes.txt', {
+      type: 'text/plain',
+    })
+
+    fireEvent.change(input, { target: { files: [file] } })
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Please select a CSV file.',
+    )
+  })
+})

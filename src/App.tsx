@@ -1,17 +1,23 @@
-import { Button } from '@/components/ui/button'
+import { useState } from 'react'
+import { CsvUpload } from '@/components/csv-upload/CsvUpload'
 
 function App() {
+  const [csvFile, setCsvFile] = useState<File>()
+
   return (
     <main className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 text-center">
       <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          React + shadcn/ui
-        </h1>
+        <h1 className="text-3xl font-semibold tracking-tight">QR Code Generator</h1>
         <p className="text-muted-foreground">
-          Start building with your component library.
+          Upload a formatted CSV file to generate printable QR code PDFs.
         </p>
       </div>
-      <Button>Get started</Button>
+      <CsvUpload onFileSelected={setCsvFile} />
+      {csvFile && (
+        <p className="sr-only" aria-live="polite">
+          Ready to use {csvFile.name}
+        </p>
+      )}
     </main>
   )
 }
