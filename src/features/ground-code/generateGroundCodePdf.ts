@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib'
-import QRCode from 'qrcode'
+import { createQrCodePngDataUrl } from '@/features/qr-code/createQrCodePngDataUrl'
 
 const POINTS_PER_MM = 72 / 25.4
 const PAGE_SIZE_MM = 60
@@ -82,13 +82,7 @@ export async function generateGroundCodePdf(
       borderWidth: 0.5,
     })
 
-    const qrDataUrl = await QRCode.toDataURL(String(code), {
-      version: 1,
-      errorCorrectionLevel: 'L',
-      margin: 0,
-      width: 210,
-      color: { dark: '#000000', light: '#ffffff' },
-    })
+    const qrDataUrl = await createQrCodePngDataUrl(String(code), 1)
     const qrImage = await pdf.embedPng(qrDataUrl)
     page.drawImage(qrImage, {
       x: qrOffset,

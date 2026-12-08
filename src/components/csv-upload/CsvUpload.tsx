@@ -82,6 +82,13 @@ function CsvUpload({
       >
         One integer per row, no header.
       </p>
+      <a
+        className="mb-4 block text-sm font-medium text-primary underline underline-offset-4"
+        href={`${import.meta.env.BASE_URL}example.csv`}
+        download="example.csv"
+      >
+        Download example CSV
+      </a>
       <input
         id={inputId}
         className="sr-only"

@@ -9,6 +9,7 @@ const { qrPngDataUrl } = vi.hoisted(() => ({
 
 vi.mock('qrcode', () => ({
   default: {
+    create: vi.fn(() => ({ modules: { size: 21 } })),
     toDataURL: vi.fn().mockResolvedValue(qrPngDataUrl),
   },
 }))
@@ -56,21 +57,33 @@ describe('App', () => {
     )
   })
 
-  it('explains that non-GroundCode PDF generation is not implemented yet', () => {
+  it('only offers the implemented QR code categories', () => {
+    render(<App />)
+
+    expect(screen.getByRole('option', { name: 'Ground' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Quad' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Box' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Shelf' })).not.toBeInTheDocument()
+  })
+
+  it('generates a downloadable Quad PDF from the uploaded integer list', async () => {
     render(<App />)
 
     fireEvent.change(screen.getByRole('combobox', { name: 'QR code type' }), {
-      target: { value: 'box' },
+      target: { value: 'quad' },
     })
     fireEvent.change(screen.getByLabelText('Upload CSV'), {
       target: {
-        files: [new File(['8588'], 'ID.csv', { type: 'text/csv' })],
+        files: [new File(['8588'], 'codes.csv', { type: 'text/csv' })],
       },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Generate PDF' }))
 
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Box code PDFs are not available yet.',
+    expect(
+      await screen.findByRole('link', { name: 'Download QuadrupleCode.pdf' }),
+    ).toHaveAttribute('download', 'QuadrupleCode.pdf')
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'PDF generated with 1 Quad QR codes.',
     )
   })
 })

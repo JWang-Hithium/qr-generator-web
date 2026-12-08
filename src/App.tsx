@@ -39,11 +39,6 @@ function App() {
       return
     }
 
-    if (selectedType !== 'ground') {
-      setError(`${selectedType[0].toUpperCase()}${selectedType.slice(1)} code PDFs are not available yet.`)
-      return
-    }
-
     setIsGenerating(true)
     setError('')
     setMessage('')
@@ -51,19 +46,32 @@ function App() {
 
     try {
       const codes = parseGroundCodeCsv(await csvFile.text())
-      const { generateGroundCodePdf } = await import(
-        '@/features/ground-code/generateGroundCodePdf'
-      )
-      const { bytes, skippedCount } = await generateGroundCodePdf(codes)
+      let bytes: Uint8Array
+      let resultMessage: string
+
+      if (selectedType === 'ground') {
+        const { generateGroundCodePdf } = await import(
+          '@/features/ground-code/generateGroundCodePdf'
+        )
+        const result = await generateGroundCodePdf(codes)
+        bytes = result.bytes
+        resultMessage =
+          result.skippedCount > 0
+            ? `PDF generated. ${result.skippedCount} GroundCode value${result.skippedCount === 1 ? '' : 's'} over 9 digits were skipped.`
+            : `PDF generated with ${codes.length} GroundCode QR codes.`
+      } else {
+        const { generateQuadCodePdf } = await import(
+          '@/features/quad-code/generateQuadCodePdf'
+        )
+        bytes = await generateQuadCodePdf(codes)
+        resultMessage = `PDF generated with ${codes.length} Quad QR codes.`
+      }
+
       const pdfBuffer = new ArrayBuffer(bytes.byteLength)
       new Uint8Array(pdfBuffer).set(bytes)
       const pdfBlob = new Blob([pdfBuffer], { type: 'application/pdf' })
       setPdfUrl(URL.createObjectURL(pdfBlob))
-      setMessage(
-        skippedCount > 0
-          ? `PDF generated. ${skippedCount} GroundCode value${skippedCount === 1 ? '' : 's'} over 9 digits were skipped.`
-          : `PDF generated with ${codes.length} GroundCode QR codes.`,
-      )
+      setMessage(resultMessage)
     } catch (generationError) {
       setError(
         generationError instanceof Error
@@ -108,9 +116,9 @@ function App() {
         <a
           className="text-sm font-medium text-primary underline underline-offset-4"
           href={pdfUrl}
-          download="GroundCode.pdf"
+          download={selectedType === 'ground' ? 'GroundCode.pdf' : 'QuadrupleCode.pdf'}
         >
-          Download GroundCode.pdf
+          Download {selectedType === 'ground' ? 'GroundCode.pdf' : 'QuadrupleCode.pdf'}
         </a>
       )}
       {csvFile && (

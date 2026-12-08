@@ -16,13 +16,17 @@ describe('CsvUpload', () => {
     const typeSelect = screen.getByRole('combobox', { name: 'QR code type' })
 
     expect(typeSelect).toHaveValue('ground')
-    expect(screen.getByRole('option', { name: 'Box' })).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: 'Shelf' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Download example CSV' }),
+    ).toHaveAttribute('download', 'example.csv')
+    expect(screen.getByRole('option', { name: 'Ground' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'Quad' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Box' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Shelf' })).not.toBeInTheDocument()
 
-    fireEvent.change(typeSelect, { target: { value: 'shelf' } })
+    fireEvent.change(typeSelect, { target: { value: 'quad' } })
 
-    expect(onTypeChange).toHaveBeenCalledWith('shelf')
+    expect(onTypeChange).toHaveBeenCalledWith('quad')
   })
 
   it('shows the selected CSV file name', () => {

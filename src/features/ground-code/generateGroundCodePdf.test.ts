@@ -10,6 +10,7 @@ const { qrPngDataUrl } = vi.hoisted(() => ({
 
 vi.mock('qrcode', () => ({
   default: {
+    create: vi.fn(() => ({ modules: { size: 21 } })),
     toDataURL: vi.fn().mockResolvedValue(qrPngDataUrl),
   },
 }))

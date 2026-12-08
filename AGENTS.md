@@ -11,15 +11,16 @@ The web app accepts CSV files only; do not add Excel support. Its upload format
 is a simple, headerless list with exactly one integer per row. Ignore blank
 lines, trim surrounding whitespace, and support UTF-8 BOM files. Do not require
 the multi-column headers used by [data/ID.csv](data/ID.csv), which is an example
-of the Python reference format rather than the web app's upload format.
+of the Python reference format rather than the web app's upload format. Use
+[public/example.csv](public/example.csv) as the web app upload example.
 
 The Python reference at [data/main.py](data/main.py) supports Chinese column
 aliases and multi-column input, but neither is supported by the web app. The UI
-retains a category selector; Ground code generation is implemented, while
-selecting Box, Shelf, or Quad must not generate a Ground code PDF.
+offers a category selector for Ground and Quad, which are implemented. Box and
+Shelf are not offered until their generation is implemented.
 
-The following formats document the Python reference behavior for future
-implementation:
+The following formats document the Python reference behavior; Box and Shelf
+remain for future implementation:
 
 - Ground code: 60 mm x 60 mm pages, one QR code per page, and the code printed
   near the bottom of the label.
@@ -28,14 +29,17 @@ implementation:
 - Shelf code: 150 mm x 45 mm pages, with QR codes containing `<code>4` and
   `<code>2`; the code is printed between them.
 - Quadruple code: 100 mm x 100 mm pages, with QR codes containing `<code>1`,
-  `<code>4`, `<code>2`, and `<code>3`, arranged clockwise from the upper-left
-  and rotated to match the reference.
+  `<code>4`, `<code>2`, and `<code>3`. Place suffix `1` at the upper-left
+  rotated 0 degrees, suffix `4` at the upper-right rotated 270 degrees,
+  suffix `2` at the lower-left rotated 90 degrees, and suffix `3` at the
+  lower-right rotated 180 degrees.
 
 Preserve the reference's black QR codes on white labels, 36 mm QR-code size,
-outer border and center crosshair lines, and page-per-code layout. Ground codes
-must have at most nine characters. Ground-code values longer than nine digits
-are skipped and reported; preserve their exact integer values when parsing so
-they are never rounded.
+center crosshair lines, and page-per-code layout. Ground, Box, and Shelf labels
+have an outer border; Quad labels do not. Ground codes must have at most nine
+characters. Ground-code values longer than nine digits are skipped and
+reported; preserve their exact integer values when parsing so they are never
+rounded.
 
 Keep PDF generation deterministic and test observable behavior, especially CSV
 validation, category QR contents and suffixes, page dimensions, rotations, and
