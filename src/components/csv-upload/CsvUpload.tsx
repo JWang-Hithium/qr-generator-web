@@ -33,6 +33,22 @@ function CsvUpload({ onFileSelected }: CsvUploadProps) {
   return (
     <div className="w-full max-w-md rounded-lg border border-border bg-card p-6 text-left">
       <label
+        className="mb-2 block text-sm font-medium"
+        htmlFor={`${inputId}-type`}
+      >
+        QR code type
+      </label>
+      <select
+        id={`${inputId}-type`}
+        className="mb-6 h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        defaultValue="ground"
+      >
+        <option value="ground">Ground</option>
+        <option value="box">Box</option>
+        <option value="shelf">Shelf</option>
+        <option value="quad">Quad</option>
+      </select>
+      <label
         className="mb-4 block text-sm font-medium"
         htmlFor={inputId}
       >

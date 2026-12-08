@@ -3,6 +3,21 @@ import { describe, expect, it, vi } from 'vitest'
 import { CsvUpload } from './CsvUpload'
 
 describe('CsvUpload', () => {
+  it('allows selecting a QR code type', () => {
+    render(<CsvUpload onFileSelected={vi.fn()} />)
+
+    const typeSelect = screen.getByRole('combobox', { name: 'QR code type' })
+
+    expect(typeSelect).toHaveValue('ground')
+    expect(screen.getByRole('option', { name: 'Box' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Shelf' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Quad' })).toBeInTheDocument()
+
+    fireEvent.change(typeSelect, { target: { value: 'shelf' } })
+
+    expect(typeSelect).toHaveValue('shelf')
+  })
+
   it('shows the selected CSV file name', () => {
     const onFileSelected = vi.fn()
     render(<CsvUpload onFileSelected={onFileSelected} />)
