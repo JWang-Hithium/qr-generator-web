@@ -1,6 +1,7 @@
-# node-template
+# QR Generator Web
 
-A Node.js template built with React, TypeScript, Vite, Tailwind CSS, and shadcn/ui.
+A browser-based CSV to printable QR code PDF app built with React, TypeScript,
+Vite, Tailwind CSS, and shadcn/ui.
 
 ## Requirements
 
@@ -46,6 +47,18 @@ project source and can be customized as needed.
 pnpm build
 pnpm preview
 ```
+
+## GitHub Pages deployment
+
+The GitHub Actions workflow builds and tests pull requests to `main`, and
+deploys successful pushes to `main` to GitHub Pages. To enable deployment, set
+the repository's **Settings → Pages → Build and deployment → Source** to
+**GitHub Actions**. You can also run the workflow manually from the Actions tab
+while on `main`.
+
+The production build automatically uses the repository-name base path on
+GitHub Actions, so project Pages assets and the example CSV resolve under the
+repository URL.
 
 ## Validation
 
