@@ -4,7 +4,14 @@ import { CsvUpload } from './CsvUpload'
 
 describe('CsvUpload', () => {
   it('allows selecting a QR code type', () => {
-    render(<CsvUpload onFileSelected={vi.fn()} />)
+    const onTypeChange = vi.fn()
+    render(
+      <CsvUpload
+        onFileSelected={vi.fn()}
+        onTypeChange={onTypeChange}
+        selectedType="ground"
+      />,
+    )
 
     const typeSelect = screen.getByRole('combobox', { name: 'QR code type' })
 
@@ -15,12 +22,18 @@ describe('CsvUpload', () => {
 
     fireEvent.change(typeSelect, { target: { value: 'shelf' } })
 
-    expect(typeSelect).toHaveValue('shelf')
+    expect(onTypeChange).toHaveBeenCalledWith('shelf')
   })
 
   it('shows the selected CSV file name', () => {
     const onFileSelected = vi.fn()
-    render(<CsvUpload onFileSelected={onFileSelected} />)
+    render(
+      <CsvUpload
+        onFileSelected={onFileSelected}
+        onTypeChange={vi.fn()}
+        selectedType="ground"
+      />,
+    )
 
     const input = screen.getByLabelText('Upload CSV')
     const file = new File(['GroundCodeID\n8588'], 'ID.csv', {
@@ -34,7 +47,13 @@ describe('CsvUpload', () => {
   })
 
   it('rejects non-CSV files', () => {
-    render(<CsvUpload onFileSelected={vi.fn()} />)
+    render(
+      <CsvUpload
+        onFileSelected={vi.fn()}
+        onTypeChange={vi.fn()}
+        selectedType="ground"
+      />,
+    )
 
     const input = screen.getByLabelText('Upload CSV')
     const file = new File(['plain text'], 'notes.txt', {

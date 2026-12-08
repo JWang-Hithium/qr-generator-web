@@ -17,13 +17,14 @@ Each row contains code values rather than label, title, or link fields. Parse
 non-empty values as integers, ignore empty cells, and handle UTF-8 BOM
 compatibility plus whitespace-padded headers and values.
 
-The CSV can use either the English or Chinese column names referenced by
-[data/main.py](data/main.py):
+The web app currently accepts CSV files only; do not add Excel support. Ground
+code generation currently requires the English `GroundCodeID` header. Although
+[data/main.py](data/main.py) also supports Chinese column aliases, Chinese
+headers are not supported in the web app yet.
 
-- `GroundCodeID` or `地码ID`
-- `BoxCodeID` or `货箱码ID`
-- `ShelfCodeID` or `货架码ID`
-- `QuadrupleCodeID` or `4码ID`
+Ground code PDF generation is implemented. Box, shelf, and quadruple formats
+below document the reference behavior for future implementation; selecting
+those categories must not generate a Ground code PDF.
 
 Generate a separate printable PDF for each populated code category:
 

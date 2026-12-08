@@ -1,15 +1,34 @@
 import { useId, useState, type ChangeEvent } from 'react'
 import { Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import {
+  QR_CODE_TYPES,
+  type QrCodeType,
+} from '@/features/qr-code/types'
 
 type CsvUploadProps = {
-  onFileSelected: (file: File) => void
+  onFileSelected: (file: File | undefined) => void
+  onTypeChange: (type: QrCodeType) => void
+  selectedType: QrCodeType
 }
 
-function CsvUpload({ onFileSelected }: CsvUploadProps) {
+function CsvUpload({
+  onFileSelected,
+  onTypeChange,
+  selectedType,
+}: CsvUploadProps) {
   const inputId = useId()
   const [fileName, setFileName] = useState('')
   const [error, setError] = useState('')
+
+  function handleTypeChange(event: ChangeEvent<HTMLSelectElement>) {
+    const type = QR_CODE_TYPES.find(
+      (option) => option.value === event.currentTarget.value,
+    )
+    if (type) {
+      onTypeChange(type.value)
+    }
+  }
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0]
@@ -21,6 +40,7 @@ function CsvUpload({ onFileSelected }: CsvUploadProps) {
     if (!file.name.toLowerCase().endsWith('.csv')) {
       setFileName('')
       setError('Please select a CSV file.')
+      onFileSelected(undefined)
       event.currentTarget.value = ''
       return
     }
@@ -41,12 +61,14 @@ function CsvUpload({ onFileSelected }: CsvUploadProps) {
       <select
         id={`${inputId}-type`}
         className="mb-6 h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-        defaultValue="ground"
+        value={selectedType}
+        onChange={handleTypeChange}
       >
-        <option value="ground">Ground</option>
-        <option value="box">Box</option>
-        <option value="shelf">Shelf</option>
-        <option value="quad">Quad</option>
+        {QR_CODE_TYPES.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
       </select>
       <label
         className="mb-4 block text-sm font-medium"
