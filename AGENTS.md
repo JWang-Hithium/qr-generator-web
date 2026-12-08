@@ -7,26 +7,19 @@ the browser, and generates a printable PDF containing QR codes for the entries.
 The PDF layout and CSV-to-PDF behavior must match [data/main.py](data/main.py),
 which is the reference implementation for PDF formatting.
 
-Refer to [data/ID.csv](data/ID.csv) for the expected CSV layout and example
-values. It uses the `GroundCodeID`, `BoxCodeID`, `ShelfCodeID`, and
-`QuadrupleCodeID` columns, with each row containing the available code values
-and empty trailing fields represented by empty CSV cells. Preserve this header
-layout and data shape when extending CSV parsing or sample-data behavior.
+The web app accepts CSV files only; do not add Excel support. Its upload format
+is a simple, headerless list with exactly one integer per row. Ignore blank
+lines, trim surrounding whitespace, and support UTF-8 BOM files. Do not require
+the multi-column headers used by [data/ID.csv](data/ID.csv), which is an example
+of the Python reference format rather than the web app's upload format.
 
-Each row contains code values rather than label, title, or link fields. Parse
-non-empty values as integers, ignore empty cells, and handle UTF-8 BOM
-compatibility plus whitespace-padded headers and values.
+The Python reference at [data/main.py](data/main.py) supports Chinese column
+aliases and multi-column input, but neither is supported by the web app. The UI
+retains a category selector; Ground code generation is implemented, while
+selecting Box, Shelf, or Quad must not generate a Ground code PDF.
 
-The web app currently accepts CSV files only; do not add Excel support. Ground
-code generation currently requires the English `GroundCodeID` header. Although
-[data/main.py](data/main.py) also supports Chinese column aliases, Chinese
-headers are not supported in the web app yet.
-
-Ground code PDF generation is implemented. Box, shelf, and quadruple formats
-below document the reference behavior for future implementation; selecting
-those categories must not generate a Ground code PDF.
-
-Generate a separate printable PDF for each populated code category:
+The following formats document the Python reference behavior for future
+implementation:
 
 - Ground code: 60 mm x 60 mm pages, one QR code per page, and the code printed
   near the bottom of the label.
@@ -40,9 +33,9 @@ Generate a separate printable PDF for each populated code category:
 
 Preserve the reference's black QR codes on white labels, 36 mm QR-code size,
 outer border and center crosshair lines, and page-per-code layout. Ground codes
-must have at most nine characters. Codes longer than nine characters may not
-generate in the ground-code PDF, but should not silently corrupt the other
-category outputs.
+must have at most nine characters. Ground-code values longer than nine digits
+are skipped and reported; preserve their exact integer values when parsing so
+they are never rounded.
 
 Keep PDF generation deterministic and test observable behavior, especially CSV
 validation, category QR contents and suffixes, page dimensions, rotations, and

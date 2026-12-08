@@ -76,11 +76,18 @@ function CsvUpload({
       >
         Upload CSV
       </label>
+      <p
+        id={`${inputId}-hint`}
+        className="mb-3 text-sm text-muted-foreground"
+      >
+        One integer per row, no header.
+      </p>
       <input
         id={inputId}
         className="sr-only"
         type="file"
         accept=".csv,text/csv"
+        aria-describedby={`${inputId}-hint`}
         onChange={handleChange}
       />
       <Button asChild>

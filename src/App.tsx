@@ -80,7 +80,7 @@ function App() {
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">QR Code Generator</h1>
         <p className="text-muted-foreground">
-          Upload a formatted CSV file to generate printable QR code PDFs.
+          Upload a CSV with one integer per row to generate a printable QR code PDF.
         </p>
       </div>
       <CsvUpload

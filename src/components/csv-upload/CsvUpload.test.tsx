@@ -36,7 +36,7 @@ describe('CsvUpload', () => {
     )
 
     const input = screen.getByLabelText('Upload CSV')
-    const file = new File(['GroundCodeID\n8588'], 'ID.csv', {
+    const file = new File(['8588'], 'ID.csv', {
       type: 'text/csv',
     })
 

@@ -39,7 +39,7 @@ describe('App', () => {
     render(<App />)
 
     const file = new File(
-      ['GroundCodeID,BoxCodeID,ShelfCodeID,QuadrupleCodeID\n8588,,,\n9955,,,'],
+      ['8588\n9955'],
       'ID.csv',
       { type: 'text/csv' },
     )
@@ -64,7 +64,7 @@ describe('App', () => {
     })
     fireEvent.change(screen.getByLabelText('Upload CSV'), {
       target: {
-        files: [new File(['GroundCodeID\n8588'], 'ID.csv', { type: 'text/csv' })],
+        files: [new File(['8588'], 'ID.csv', { type: 'text/csv' })],
       },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Generate PDF' }))
